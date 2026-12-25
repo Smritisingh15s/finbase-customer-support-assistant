@@ -8,3 +8,4 @@ pymupdf==2.3
 python-dotenv==1.2.4
 rank-bm25==0.2.2
 uvicorn==0.58.0
+tokenizers==0.23.3
