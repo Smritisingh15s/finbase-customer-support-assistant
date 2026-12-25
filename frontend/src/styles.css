@@ -1,0 +1,211 @@
+/* Bottle green and ruled lines come from bank passbooks. Violet is stamp-pad ink,
+   and is used only for things that point to a source. */
+:root {
+  --ink: #14211c;
+  --muted: #4c5f56;
+  --green: #0f4c3a;
+  --wash: #e6f0ea;
+  --rule: #bcd0c4;
+  --stamp: #5a35a6;
+  --stamp-wash: #efeaf9;
+  --alert: #9d2a1c;
+  --column: 44rem;
+  color-scheme: light;
+  font: 400 1.0625rem/1.55 'Anek Latin Variable', 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+
+.app {
+  display: grid;
+  grid-template: auto 1fr auto / minmax(0, 1fr);
+  height: 100dvh;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.75rem;
+  padding: 0.5rem 1.5rem;
+  color: #fff;
+  background: var(--green);
+}
+.header h1 { font-size: 1.375rem; font-weight: 700; font-stretch: 88%; }
+.header button {
+  padding: 0.35rem 0.9rem;
+  color: #fff;
+  background: none;
+  border: 1px solid #ffffff80;
+  border-radius: 3px;
+}
+.header button:hover { background: #ffffff1f; }
+.header :focus-visible { outline-color: #fff; }
+
+/* Conversation */
+.conversation { overflow-y: auto; padding: 0 1.5rem 2rem; }
+.conversation > * { max-width: var(--column); margin-inline: auto; }
+
+.notice { margin-top: 1.25rem; padding: 0.75rem 1rem; border-left: 4px solid var(--alert); background: #fbefed; }
+
+.welcome { padding-top: clamp(1.75rem, 8vh, 5rem); }
+.welcome h2 { max-width: 17ch; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.05; font-weight: 700; font-stretch: 80%; color: var(--green); text-wrap: balance; }
+.welcome > p { margin: 1rem 0 2rem; max-width: 52ch; color: var(--muted); }
+
+.ledger { border-top: 2px solid var(--green); }
+.ledger li { border-bottom: 1px solid var(--rule); }
+.ledger button {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.8rem 0.5rem;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.ledger button:hover { background: var(--wash); }
+.ledger-subject { font-weight: 600; color: var(--green); }
+
+.turns > li { padding-top: 1.5rem; }
+/* Room below the newest answer, so its question can scroll to the top. */
+.turns > li:last-child { min-height: calc(100dvh - 12.5rem); }
+.question {
+  padding: 0.7rem 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--green);
+  background: var(--wash);
+  border-top: 2px solid var(--green);
+  overflow-wrap: anywhere;
+}
+.answer { padding: 1rem 1rem 0.5rem; overflow-wrap: anywhere; }
+.answer > p + p, .answer > ul + p, .answer > p + ul { margin-top: 0.7rem; }
+.answer > ul { padding-left: 1.2rem; list-style: disc; }
+.answer-not_found > p, .answer-unverified > p { padding-left: 0.9rem; border-left: 4px solid var(--rule); }
+.answer-unverified > p { border-color: var(--alert); }
+
+.citation {
+  min-width: 1.5rem;
+  margin-left: 0.25rem;
+  padding: 0 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  color: var(--stamp);
+  background: var(--stamp-wash);
+  border: 0;
+  border-radius: 3px;
+}
+.citation:hover { color: #fff; background: var(--stamp); }
+
+.loading::after { content: '…'; }
+.loading { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .loading { animation: breathe 1.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.5; } }
+}
+
+.error { padding: 0.75rem 1rem; border-left: 4px solid var(--alert); background: #fbefed; }
+.error button { margin-top: 0.5rem; padding: 0.3rem 0.9rem; background: #fff; border: 1px solid var(--alert); border-radius: 3px; }
+
+.sources { margin-top: 1.25rem; }
+.sources h3 { font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+.sources ul { margin-top: 0.35rem; border-top: 1px solid var(--rule); }
+.sources li { border-bottom: 1px solid var(--rule); }
+.sources li button {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9688rem;
+  line-height: 1.35;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+.sources li button:hover, .sources li button[aria-pressed='true'] { background: var(--stamp-wash); }
+.source-number { font-weight: 700; color: var(--stamp); }
+.source-name > * { display: block; }
+.source-name strong { font-weight: 600; }
+.source-name span, .source-page { color: var(--muted); }
+
+/* Question box */
+.ask { padding: 0.85rem 1.5rem 0.75rem; border-top: 1px solid var(--rule); background: #fff; }
+.ask > * { max-width: var(--column); margin-inline: auto; }
+.ask label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ask-row { display: flex; gap: 0.6rem; align-items: stretch; }
+.ask textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 9rem;
+  padding: 0.65rem 0.8rem;
+  field-sizing: content;
+  resize: none;
+  background: #fff;
+  border: 1px solid #6f8579;
+  border-radius: 3px;
+}
+.ask textarea::placeholder { color: #5f7268; }
+.ask-row button { padding: 0 1.5rem; font-weight: 600; color: #fff; background: var(--green); border: 0; border-radius: 3px; }
+.ask-row button:hover { background: #0a3629; }
+.ask-row button:disabled { background: #6f8579; cursor: default; }
+.ask > p { margin-top: 0.35rem; font-size: 0.9375rem; color: var(--muted); }
+
+/* Source panel */
+.source-panel { overflow-y: auto; padding: 1.25rem 1.5rem 2rem; background: #fff; border-left: 1px solid var(--rule); }
+.source-panel:focus { outline: none; }
+.source-panel-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); }
+.source-panel-top button { padding: 0.25rem 0.8rem; background: #fff; border: 1px solid #6f8579; border-radius: 3px; }
+.source-panel h2 { margin-top: 1rem; font-size: 1.5rem; line-height: 1.15; font-stretch: 88%; }
+.source-section { margin-top: 0.35rem; color: var(--muted); }
+.stamp {
+  display: inline-block;
+  margin-top: 1.1rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--stamp);
+  border: 3px double var(--stamp);
+  transform: rotate(-2deg);
+}
+.excerpt { margin: 1.1rem 0 1.4rem; padding: 1rem 0; border-block: 1px solid var(--rule); }
+.excerpt p + p { margin-top: 0.6rem; }
+.excerpt-table { overflow-x: auto; }
+.excerpt table { width: 100%; border-collapse: collapse; font-size: 0.9688rem; line-height: 1.4; }
+.excerpt th, .excerpt td { padding: 0.45rem 0.7rem 0.45rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.excerpt tr:last-child td { border-bottom: 0; }
+.source-facts { margin-bottom: 0.8rem; color: var(--muted); }
+.source-panel a { font-weight: 600; color: var(--stamp); }
+
+@media (min-width: 62rem) {
+  .app-with-source { grid-template-columns: minmax(0, 1fr) 26rem; }
+  .app-with-source .header { grid-column: 1 / -1; }
+  .app-with-source .source-panel { grid-column: 2; grid-row: 2 / 4; }
+}
+@media (max-width: 61.99rem) {
+  .source-panel {
+    position: fixed;
+    inset: auto 0 0;
+    max-height: 80dvh;
+    border-top: 4px solid var(--stamp);
+    border-left: 0;
+    box-shadow: 0 0 0 100vmax #14211c80;
+  }
+}
+@media (max-width: 36rem) {
+  .header, .ask { padding-inline: 1rem; }
+  .conversation { padding-inline: 1rem; }
+  .ledger button { grid-template-columns: 1fr; gap: 0.1rem; }
+  .question, .answer { padding-inline: 0.75rem; }
+}
